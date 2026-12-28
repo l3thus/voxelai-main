@@ -1,0 +1,121 @@
+VOXEL  |  Nasıl daha iyi hâle getiririm?
+
+Doğrulanmış görevler ve geri bildirim
+
+PC’de Ayarlar → Görev hafızası → Otomatik kaydı aç seçeneği etkin proje için geçerlidir. Atolye için açıldı. Telefon oturumları otomatik kayıt yapmaz. İpuçları ve eğitim verisi ayrı ayarlardır.
+Örnek istek olarak “Önce test_hesap.py dosyasını çalıştır. hesap.py içindeki hatayı düzelt ve aynı testi yeniden çalıştır.” yazabilirsin.
+
+Desteklenen testler
+• Python için run_python ile test_hesap.py gibi bir dosya çalıştırılır. Dosyanın üst düzeyinde assert veya çalıştırılmış unittest sonuçları aranır.
+• JavaScript için PowerShell’de node --test add.test.js gibi tek bir komut kullanılır. Test sayısı ve assert veya expect kontrolü aranır.
+• C# için dotnet test ya da dotnet test Proje.Tests.csproj --no-restore kullanılabilir. Geçen ve başarısız test sayılarını bildiren bir rapor gerekir.
+• Unity için Unity.exe -batchmode -nographics -runTests -projectPath . -testPlatform EditMode -testResults sonuc.xml biçimi kullanılır. PlayMode da desteklenir. Unity.exe PATH üzerinde değilse komuta & "C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe" ile başla. Sürümü kurulumuna göre ayarla. Yeni veya değişmiş bir başarılı NUnit XML raporu gerekir.
+• Yalnız güvendiğin projelerde çalıştırma izni ver. Uzun testler komut zaman aşımına uğrayabilir. Büyük C# projelerinde ilk 1.200 dosya sınırına ulaşılırsa örnek alınmaz.
+
+Bir görevde aynı dilde en çok 8 kaynak dosyası kaydedilir. Çok dosyalı örneklerde içerik dosya adına göre JSON biçiminde tutulur. Her dosyanın adı test kodunda aranır. Tek dosyalı bir düzeltmede aynı başarısız test sonradan geçerse ad eşleşmesi aranmaz. Bu kontroller test kapsamını veya çözümün bütün koşullarda doğru olduğunu garanti etmez.
+Son başarısız kod varsa düzeltilecek girdi olarak kullanılır. Hedef yanıta testi geçen son sürüm yazılır. Hata kategorisi tutulur. Terminal çıktısı eklenmez. Girdi 6.000, yanıt 14.000 karakteri aşarsa örnek atlanır.
+Kod ve istek veri/dogrulanmis altında yerel olarak saklanır. Gizli bilgi filtresi her şeyi yakalayamaz. Kişisel veya gizli bilgi içeren projelerde kapalı tut. Daha önce dışa aktarılan kopyalar silme işleminden etkilenmez.
+
+Sohbette Onayla veya düzelt ile ideal yanıtı kaydet. Bilgi ve eğitim → Eğitim verilerini yönet bölümünde etkin projenin otomatik kayıtlarını ve tüm elle onaylanan örnekleri inceleyebilir, düzeltebilir ve tek tek silebilirsin. Puanlar kanıtı özetler. Test geçişi 75, hata düzeltip testi geçme 90, elle onay 100 puan alır. Bunlar başarı yüzdesi değildir. Düzeltilen yanıt tekrar çalıştırılmaz. Eğitimden çıkar ile bir kaydı silmeden devre dışı bırakabilirsin. Bu örnekler yeni veri paketlerinde ve benzer yanıt aramasında kullanılmaz. Geri al işlemi, ilgili otomatik kaydı henüz elle onaylamadıysan eğitim dışında bırakır. Tekrar ekle ile geri getirebilirsin.
+EGITIM_VERISI.cmd tüm projelerin kayıtlarını ve elle onaylanan örnekleri birleştirir. En az iki farklı örnek gerekir. Aynı otomatik kod yanıtını içeren görevler tek kümede tutulur.
+
+Doğrulanmış alıştırmalar
+
+Bilgi ve eğitim → Eğitim verilerini yönet → Alıştırmalar sekmesinde yapay olarak hazırlanıp yerel testlerle doğrulanan örnekleri inceleyebilirsin. Bunlar sana ait sohbetlerden veya proje dosyalarından alınmadı. Kişisel veri havuzuna otomatik eklenmez.
+
+İlk 48 örnekte 12 Python, 12 JavaScript, 12 .NET 10 ve 12 Unity C# görevi var. Önce hatalı kod en az bir kontrolden kalmalı, sonra düzeltilmiş kod aynı kontrollerin tümünü geçmeli. Unity için Mono ve UnityEngine.CoreModule içindeki yönetilen matematik türleri kullanılır. Editör, sahne, fizik ve PlayMode çalıştırılmaz.
+
+• Havuzu tekrar sınamak için proje klasöründe python -B -X utf8 Egitim9B/alistirma.py çalıştır. Silinmiş sabit örnekler yeniden oluşturulur. Tek grup için --grup python, node, dotnet veya unity ekle. Rapor veri/alistirma/son-kontrol.json içinde. Her 0 başarısız, her 1 başarılı bir kontrolü gösterir.
+• Alıştırmaların ayrı defterini hazırlamak için PowerShell’de .\EGITIM_9B.cmd --alistirma çalıştır. Eğitim ile sınama dağılımı dagilim.json içinde yer alır. Kontrol raporu, testler ve kişisel örnekler modele verilen metne eklenmez. Elle değiştirilen yanıtların geçtiği varsayılmamalıdır.
+• Parametresiz EGITIM_9B.cmd kişisel havuzu kullanmaya devam eder. İki hazırlama işlemi de GPU kullanmaz.
+
+9B Coder eğitim döngüsü
+
+1. EGITIM_9B.cmd dosyasını aç. Yerel veri hazırlama ve denetim tamamlanınca veri/egitim-... klasöründe Voxel_Gorev_9B.ipynb oluşur. Örnekler defterin içindedir. İki örnek yalnız akışı denemeye yeter. Gerçek değerlendirme için farklı projelerden yeterli sayıda bağımsız örnek ayır. Birleştirilmiş veri içinde özel bilgi, aynı görevin benzer sürümleri veya yanlış yanıt olup olmadığını kontrol et.
+2. Verilerin dışarı aktarılmasını kabul ediyorsan defteri Colab’da aç. BF16 destekleyen ve en az 32 GiB boş belleği olan GPU’da tüm hücreleri çalıştır. Tek tur LoRA eğitimi, başlangıç ve son kayıp ölçümü, ZIP oluşturma ve indirme hücreleri hazırdır. 4.096 tokenı aşan örnek olursa kısaltıp defteri yeniden oluştur. GPU süresi kota veya ücret tüketebilir. Durdurmak için Çalışma zamanı → Bağlantıyı kes ve çalışma zamanını sil seçeneğini kullan.
+3. Kendi ürettiğin, içeriğine güvendiğin ZIP’i EGITIM_9B.cmd üzerine bırak. Veri kimliği, sınama soruları, hedef yanıtları ve kayıp kontrol edilir. Bu adım GPU kullanmaz.
+4. GPU karşılaştırmasını en sona bırak. Oyunu ve Voxel’i kapatınca aynı ZIP’i GPU_KARSILASTIR.cmd üzerine bırak ve E ile başlat. Durdurmak için Ctrl+C kullan. Kontrolleri geçen LoRA dönüştürülür. Mevcut Coder ve aday aynı 6 kısa kontrol ve eğitimden ayrı tutulan sınama soruları üzerinde sıcaklık sıfırla karşılaştırılır. Üretilen kod çalıştırılmaz. Yanıt eşleşmesi bazı eşdeğer çözümleri kaçırabilir. Sonuçlar veri kümesinin yanına kabul-...json olarak yazılır.
+5. Kayıp düşerse, önceki başarılar korunursa ve en az bir yeni soru geçerse aday bir sonraki VOXEL.cmd açılışında Coder için kullanılır. Assistant aynı kalır. Ret veya eğitim hatasında mevcut sürüm değişmez. Yüklenemeyen ek için önceki çalışan kayda dönülür. Elle dönmek için proje klasöründe PowerShell’den .\EGITIM_9B.cmd --geri çalıştır ve Voxel’i yeniden aç.
+
+En kolay yol
+
+1. Alt menüde Ayarlar → Voxel’in hatırlayacakları bölümüne kendi kurallarını yaz.
+   “Yazılımı yeni öğreniyorum. Türkçe konuş. Kısa dosyalarda önce örneği, sonra nedenini açıkla. Unity projelerimde C# kullan. Bir değişikliğin işe yaradığını test etmeden söyleme.”
+
+2. Alt menüde Eğitim → Bilgi klasörünü aç. Örneğin unity-notlarim.md dosyası oluştur. Şöyle bir paragraf yazıp kaydet.
+
+   Unity oyuncu hareketi
+   Bu projenin hız birimi metre/saniye. Karakter normalde saniyede 4 metre ilerler. Koşma katsayısı 1,5. Hareket kodunu değiştirirken klavye ve gamepad girişini koru.
+
+   Sonra bilgisayarda “Unity oyuncu hareketi notuma göre koşma hızım ne olmalı?” diye sor. Beklenen cevap saniyede 6 metre. “Notlara bakıldı” satırı kaynağı gösterir. Bu sadece örnektir, kendi gerçek ayarlarını yaz. Uygulamayı yeniden başlatman gerekmez.
+
+3. Doğru bir yanıt aldığında “Örnek olarak sakla” düğmesine bas. Yazdığı kodu önce dene. Hataları düzelt. Dosya üstünde işlem yapıldıysa kaydedeceğin yanıta doğru kodu veya çözüm adımlarını ekle. Sadece “yaptım” yazan cevaplar işe yaramaz.
+
+   Örnek soru
+   Python ile sırayı bozmadan tekrarlanan tam sayıları kaldıran fonksiyon yaz.
+
+   İdeal yanıt
+   def benzersiz(sayilar):
+       return list(dict.fromkeys(sayilar))
+
+   assert benzersiz([3, 1, 3, 2]) == [3, 1, 2]
+   assert benzersiz([]) == []
+
+   Sözlükte bir anahtar yalnız bir kez bulunur. Anahtarlar eklenme sırasını korur. Bu çözüm tam sayılar gibi sözlük anahtarı olabilen değerlerde çalışır.
+
+4. Aynı türde yeni bir soru sor. Yeterince benzer bir soru kaydedildiyse “Kaydettiğin benzer bir örnek bulundu” satırını görürsün. Voxel o örneği okuyarak yanıt verir. Seçtiğin örnekler veri/ornekler.jsonl içinde yerel olarak tutulur. Yanlış kaydı kaldırmak için yedeğini aldıktan sonra ilgili satırı sil. Her satır bir soru-cevap çiftidir.
+
+Bu yöntemler modeli yeniden eğitmeden sonraki yanıtları etkiler. Birinci yöntem kalıcı talimat verir. İkinci ve üçüncü yöntem soru geldiğinde ilgili metni bulup modele gösterir. Buna bilgi getirme destekli üretim, kısaca RAG denir. Burada basit sözcük eşleştirme kullanılıyor. Eş anlamlı kelimeleri her zaman bulamaz. Özgün terimleri başlığa yaz, farklı konuları boş satırla ayır.
+Arama bilgi klasörünün üst düzeyindeki ilk 120 öğe arasındaki .md ve .txt dosyalarını değerlendirir. Dosya başına sınır 250.000 bayttır. Her soruda en fazla iki bölüm ve benzer bir kısa örnek kullanılır. Örnek yanıtı 2.000 karakterden uzunsa saklanabilir ama otomatik başvuruya alınmaz. Bu kişisel kaynaklara telefon oturumu erişemez.
+
+KODLAMAYI GELİŞTİRME PLANI
+
+Model çok sayıda programlama dilini zaten biliyor. Tüm dillerin tüm belgelerini eğitim verisi yapmak bu bilgisayar için uygun değil. Güncel kütüphane sürümleri ve projene özel kurallar için kısa, tarihli notlar daha kolay güncellenir. Kendi kodunu ve kullanım iznin olan örnekleri seç.
+
+1. hafta • Python fonksiyonları ve testler. Normal bir değer, boş giriş, negatif sayı ve istisna içeren örnekler topla.
+2. hafta • Web. Bir formu HTML/CSS ile kur, JavaScript ile doğrula. Dar ekran, klavye kullanımı ve yanlış giriş için ne beklediğini yaz.
+3. hafta • API ve SQL. Küçük bir yapılacaklar uygulaması tasarla. Bellekte tutma, kalıcı veri tabanı ve hata yanıtlarını ayrı görevler yap.
+4. hafta • Gerçek projen. Unity/C#, Python, web veya kendi ilgi alanını seç. Tek bir hatayı yeniden üret, küçük düzeltme iste, sonucu test et. Aynı örneğin onlarca kopyasını saklama.
+Voxel pek çok dilde kod yazabilir. Bilgisayarda onayladığın PowerShell komutuyla kurulu araçları ve testleri çalıştırabilir. Telefonda kod üretebilir ve düzenleyebilir. Derleyici çıktısını gizli bilgileri temizleyerek yapıştırabilirsin.
+
+KENDİ EĞİTİM VERİN
+
+Soru açık, cevap doğru, beklenti ölçülebilir olsun. Gizli anahtar, parola, kişisel veri ve izinsiz kaynak kodu çıkar. Eğitim örneklerine uydurma sonuç veya çalıştırmadığın test ekleme. İlk hedef olarak tek bir kullanım alanından 30–50 iyi örnek topla. Bu bir zorunluluk veya başarı garantisi değil.
+EGITIM_VERISI.cmd dosyasına çift tıkla. Tekrarları ayıklar, aynı sorudaki çelişkileri bildirir, veri/egitim-tarih-saat klasörünü oluşturur. Yaklaşık %80 egitim.jsonl, %20 sinama.jsonl olur. Aynı problemin küçük değişikliklerle iki grupta da bulunmadığını elle kontrol et. İki kayıtla dosya biçimini deneyebilirsin. Güvenilir karşılaştırma için daha çok ve çeşitli örnek gerekir.
+
+GERÇEK EĞİTİM DENEMESİ  |  İsteğe bağlı
+
+LoRA modelin üzerine küçük bir ayar paketi eğitir. Ana model sabit kalır. Bu, modele belirli bir cevap biçimini ve tekrar eden işlerini öğretmekte faydalı olabilir. Hatalı veriler performansını düşürebilir.
+9B’yi 4 bit sıkıştırılmış biçimde çalıştırmak ile eğitmek farklı bellek ister. Unsloth'un BF16 LoRA örneğinde 9B için yaklaşık 22 GB VRAM, 0.8B için 3 GB bildiriliyor. Bu tahminler bu klasördeki deneyin birebir bellek ölçümü değildir. Daha az bellek kullanan yöntemler de var. Burada 6 GB kartına uygun, küçük ve ayrı bir eğitim deneyi hazırladım.
+
+1. EGITIM_VERISI.cmd ile veriyi hazırla. En son üretilen tarihli klasör kullanılır.
+2. Voxel’den Çık düğmesiyle modeli kapat. Bu işlem telefon bağlantısını da kapatır. Oyun ve ağır programları kapat.
+3. LORA_DENE.cmd dosyasına çift tıkla. Örnek sayısını kontrol et. Devam etmek istersen EVET yaz. İlk çalıştırmada ayrı Qwen/Qwen3.5-0.8B modeli Hugging Face’ten indirilir. İnternet ve disk alanı gerekir. Örnekler bu makinede işlenir.
+4. Deney soru kısmını eğitim kaybından çıkarır. En fazla 512 token olan çiftlerle bir tur, tek örneklik adımlar ve 4 adımda bir güncelleme kullanır. Çok uzun örnekler atlanır. Eğitimden önce ve sonra aynı saklı sınama sorularının kaybını hesaplar.
+5. Çıktı veri/egitim-tarih-saat/lora-08b-tarih-saat klasöründedir. adapter_model.safetensors değişiklikleri, deney.json ölçümleri içerir. Daha düşük sınama kaybı olumlu olabilir. Gerçek kod testleriyle ayrıca ölç. Benzer eğitim örneklerini gösteren Voxel aramasını bu karşılaştırmada kullanma.
+6. Bu küçük adaptör yalnız eşleşen 0.8B modeline aittir. Ana 9B modeline takma veya model/Voxel.gguf üzerine yazma. Ana Voxel’e dönmek için normal kısayolu açman yeterli. Deney PyTorch, Transformers, Accelerate ve PEFT kullanır. Bu paketler bilgisayarında bulundu. Gerçek GPU eğitimini başlatmadım. Bellek veya sürüm hatası olabilir. Hata olursa önce metni kaydet, mevcut Python kurulumunu rastgele güncelleme.
+
+9B ÜZERİNDE İLERİ AŞAMA
+
+Asıl 9B için önce iyi bir sınama listesi oluştur. Aynı 20 yeni görevi aynı ayarlarda dene. Kaçı doğru dosyayı değiştirdi, kaçı test geçti, kaçı gereksiz değişiklik yaptı ve ne kadar sürdü diye ölç.
+Daha güçlü bir ekran kartıyla eğitim denemek istersen aşağıdaki Unsloth kılavuzunun metin eğitimi ve GGUF dışa aktarma bölümlerini izle. Elindeki HauhauCS Q4_K_M GGUF dağıtımı çalıştırma içindir. Aynı türevin eğitime uygun ağırlıkları ve uyumlu sohbet şablonu gerekir. Resmî Qwen/Qwen3.5-9B ile başlayabilirsin. Bu durumda ayrı bir model elde edersin ve HauhauCS'nin davranışı korunmayabilir. SFT eğitiminde egitim.jsonl içindeki messages biçimini modelin kendi sohbet şablonuyla işle. sinama.jsonl eğitim dışında kalsın. Önce kısa bir koşu yap. Kodlama ve araç çağırma testlerinde iyileşirse ayrı bir Q4_K_M GGUF çıktısı alıp dene. İnternette bir eğitim servisine dosya yüklemek yerel gizlilik sınırını değiştirir. Bu kurulum hiçbir eğitim verisi yüklemedi.
+
+Kaynaklar
+https://unsloth.ai/docs/models/qwen3.5/fine-tune
+https://huggingface.co/Qwen/Qwen3.5-0.8B
+https://huggingface.co/docs/transformers/model_doc/qwen3_5
+https://huggingface.co/docs/peft/main/en/package_reference/lora
+
+
+VOXEL 9B • YEREL MODEL SEÇİMİ
+
+VOXEL.cmd Assistant için LoRA 3000, Coder için son kabul edilen sürümü kullanır. Varsayılan Coder sürümü LoRA 500’dür. İki mod aynı Qwen3.5-9B Q4_K_M modelini paylaşır. Coder araçsız sorularda da düşünür. Eski temel model VOXEL_STANDART.cmd ile açılır. VOXEL_COLAB.cmd ise ayrı Qwen3.5-9B Q4_K_M dosyasını ve Voxel-1798326291.gguf LoRA ekini açar. Birinden diğerine geçmeden önce açık Voxel’i güç düğmesiyle kapat. Açık sohbet sona erer, telefon bağlantısı yeniden kurulur. Colab seçeneği de bu bilgisayarda çalışır. Colab oturumu gerekmez.
+
+Aynı soruları yeniden denemek için Voxel’i kapatıp proje klasöründe sırayla çalıştır.
+python -B -X utf8 Egitim9B/karsilastir.py
+python -B -X utf8 Egitim9B/rapor.py
+Bu işlem Egitim9B altında iki sonuc.json dosyasını ve KARSILASTIRMA.md raporunu yeniler.
+
+Colab temel modeli unsloth/Qwen3.5-9B-GGUF revizyon 3885219b6810b007914f3a7950a8d1b469d598a5, Qwen3.5-9B-Q4_K_M.gguf, SHA256 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8. Eğitim resmî BF16 Qwen ile yapıldı. Yerel ölçüm sıkıştırılmış sürüme aittir.
+
+Astra 6.3 eğitim paketi Astra63/Astra_6_3.zip içindedir. Astra63/Astra_6_3/BASLA.md ve aynı klasördeki defteri kullan. Model karşılaştırmaları Egitim9B/CODER_KARSILASTIRMA.md içindedir. Yeni eğitim çıktısı doğrulanmadan otomatik olarak etkinleştirilmez.

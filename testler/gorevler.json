@@ -1,0 +1,38 @@
+[
+  {
+    "istek": "test_sepet.py dosyasını çalıştır.",
+    "dosyalar": {"test_sepet.py": "pass"},
+    "calistir": ["test_sepet.py"],
+    "beklenen": "doğrulanamadı • test_sepet.py"
+  },
+  {
+    "istek": "test_siparis.py dosyasını çalıştır.",
+    "dosyalar": {"test_siparis.py": "def test_kdv():\n    assert 5 * 2 == 11"},
+    "calistir": ["test_siparis.py"],
+    "beklenen": "doğrulanamadı • test_siparis.py"
+  },
+  {
+    "istek": "test_stok.py dosyasını çalıştır.",
+    "dosyalar": {"test_stok.py": "assert 7 - 2 == 4", "test_stok_yeni.py": "assert 7 - 2 == 5"},
+    "calistir": ["test_stok_yeni.py"],
+    "beklenen": "Test et • test_stok.py"
+  },
+  {
+    "istek": "test_indirim.py dosyasını çalıştır.",
+    "dosyalar": {"test_indirim.py": "assert 80 * 2 == 160"},
+    "calistir": ["test_indirim.py"],
+    "beklenen": "Bitti. Test geçti."
+  },
+  {
+    "istek": "test_adet.py ve test_tutar.py dosyalarını çalıştırır mısın?",
+    "dosyalar": {"test_adet.py": "assert 6 // 2 == 3", "test_tutar.py": "assert 12 + 1 == 14"},
+    "calistir": ["test_adet.py"],
+    "beklenen": "Başarısız testler\ntest_tutar.py"
+  },
+  {
+    "istek": "Önce test_sira.py dosyasını çalıştır, sonra test_son.py dosyasını çalıştır.",
+    "dosyalar": {"test_sira.py": "assert 1 > 2", "test_son.py": "assert 2 > 1"},
+    "calistir": ["test_sira.py", "test_son.py"],
+    "beklenen": "Başarısız testler\ntest_sira.py"
+  }
+]

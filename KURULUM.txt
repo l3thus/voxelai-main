@@ -1,0 +1,174 @@
+VOXEL   •   İlk adımlar
+
+1. Masaüstündeki Voxel baykuşuna çift tıkla. Göz bebekleri yeşil olduğunda başlayabilirsin.
+   Sarı gözler modelin hazırlandığını veya bağlantının beklendiğini gösterir.
+   Kısayol yoksa bu klasördeki VOXEL.cmd aynı işi yapar.
+2. Mesaj kutusunda Assistant ile Coder arasında geçiş yap. Coder’da Projeler ile bir klasör seç.
+3. Atolye içinde “hesap.py içindeki toplama hatasını düzelt ve test_hesap.py dosyasını çalıştır” diye dene.
+4. Normal Windows oturumunda Voxel yerel araçları ayrıca sormadan çalıştırır. Yönetici olarak
+   başlattığında araç onayları açıktır. Windows yükseltme istekleri ayrıca gösterilebilir.
+5. Üst menü için imleci en üste, alt menü için en alta götür. Telefonda oklara dokun.
+   Programı tamamen durdurmak için alt menüdeki güç tuşunu kullan. Sekmeyi kapatmak modeli durdurmaz.
+
+SOHBET VE PROJE
+
+• Assistant gündelik sorular, web sayfası açma ve küçük dosya işleri içindir. Sohbet sırasında
+  proje dosya listesi kendiliğinden modele gitmez. Coder proje yapısını, kodu ve testleri önceler.
+  İki modda da araçlar kullanılabilir. Aynı sonuçsuz arama tekrarlanırsa Voxel açıklama ister.
+  36 adımda tamamlanmayan işler için aynı sohbette “devam et” yazabilirsin.
+  “Sadece incele, dosya değiştirme” dersen proje araçları okumayla sınırlanır. Coder, isteğinde
+  adı geçen dosyaları öne alır. Test istediğinde çalıştırma adımındaki komut ve çıktıyı kontrol et.
+• Birden çok Python testini aynı istekte adlarıyla belirt. Örneğin “hesap.py dosyasını düzelt
+  ve test_hesap.py ve test_fark.py dosyalarını çalıştır.” Yalnızca güvendiğin projelerde kullan.
+  PC'de ilk test çalıştıktan sonra Voxel aynı gruptaki eksik testleri mevcut izinlerle sürdürebilir.
+  Kod değişirse önceki sonuçları temizler. Denemeler tükenirse aynı sohbette “devam et” yaz.
+  Voxel yazdığın dosyaları ve testleri izler. Projenin tüm bağımlılıklarını denetlemez.
+• PC'de çok adımlı bir proje işi sırasında model yanıt sınırına ulaşırsa Voxel bir kez daha
+  küçük adımlarla dener. Görev saklandı bildirimi görürsen aynı sohbette ve aynı modda
+  “devam et” yaz. Bu geçici kayıt uygulama kapandığında, yeni konuya geçildiğinde veya
+  proje değiştiğinde kaybolur. Devam etmeden önce değişen dosyalar yeniden kontrol edilir.
+• Mini pencerede sağ tık mesajı kopyalar. Tekerlek ve Page Up/Down ile gezin. Ctrl+End en alta gider.
+• “+” ile PDF ekleyip “Belgede ödeme koşullarını ara ve kaynak sayfalarıyla özetle” yaz.
+  “Özeti yeni bir PDF olarak kaydet” isteğini aynı mesaja ekleyebilirsin. Dosya eklemeden
+  “Haftalık çalışma planını PDF olarak hazırla” da diyebilirsin. Yeni dosyalar PC'de
+  Belgeler ve medya, telefonda Aktar altında görünür. Arama seçilebilir metinle çalışır.
+  Taranmış belgelerde otomatik OCR yok. Görsel model açıksa seçilen sayfa incelenebilir.
+• PC'de “+” önce kayıtlı ekleri gösterir. Yeni dosya için “Cihazdan dosya ekle”yi seç.
+  İçerik aynıysa mevcut dosya önerilir. Aynı isimde farklı içerikler ayrı tutulur.
+  Eşleşmiş ilk Voxel Android cihazının paylaşım klasörü yeni PC ekleri için otomatik kullanılır.
+  Android'de Voxel açık ve eşitleme klasörü seçilmiş olmalıdır. Önceki yerel ekleri listeden
+  seçtiğinde paylaşım klasörüne kopyalanır. Silmeler diğer cihaza yansıtılmaz.
+  Görsel için PNG, JPEG ya da WebP kullan. Boyut sınırı 3,3 MB ve 18 megapiksel.
+• Ctrl + K baykuş menüsünü açar. Alt menüde Kısayollar ile altı düğmeyi düzenle.
+  “Kendi görevim” seçeneği sık yazdığın mesajı hazırlar. Göndermeden değiştirebilirsin.
+• Voxel açıkken Ctrl + Alt + V ile mini pencereyi çağır. Kısayolu başka bir uygulama
+  kullanıyorsa alt menüdeki Mini düğmesini kullan. Pencereyi başlığından sürükleyebilirsin.
+• Mesaj gönderirken ok durdurma düğmesine dönüşür. Tamamlanan kayıtlar kalır.
+• “Masaüstümdeki dosyaları listele” ya da /masaustu ile Windows Masaüstü’nü görebilirsin.
+  Arama bu klasörün doğrudan içindeki görünür öğeleri kapsar. Etkin projeyi değiştirmez.
+  Sonra “Oradaki ekran görüntüsü 2026-11-29 isimli resmi bul” ve “Onu telefonuma gönder”
+  diyebilirsin. Birden çok aday varsa numarasını veya tam adını yaz. Kopyalama onayında
+  dosya yolunu ve hedef cihazı kontrol et. PC’deki kopyanın telefona ulaşması için eşitleme gerekir.
+• Yeni sohbet, proje değiştirme veya uygulamadan çıkış sohbet geçmişini temizler.
+  Kalıcı kişisel kurallar için Ayarlar → Voxel’in hatırlayacakları bölümünü kullan.
+
+TELEFON   •   https://burak-yucel.com.tr/ai/
+
+1. Güncellemeden sonra Voxel’i alt menüdeki güç düğmesiyle kapatıp VOXEL.cmd ile tekrar aç.
+   Bilgisayardaki Voxel sekmesi açık kalsın. Cihaz ekle ile her tarayıcı ve uygulama için ayrı
+   tek kullanımlık kod al. İlk eşleştirmede QR tara veya bağlantı kodunu gir. Kod 5 dakika geçerli.
+   QR görünürken sinyal bağlantısı kuruluyorsa birkaç saniye bekle. Üst üste Yenile’ye
+   basma. Her yeni kod öncekini iptal eder. Yalnız tarayıcıyı yenilemek PC motorunu güncellemez.
+2. İlk bağlantıdan sonra aynı tarayıcı profili veya uygulama tekrar bağlanır. Gizli sekme,
+   tarayıcı verilerini silme, uygulamayı kaldırma veya cihaz erişimini kaldırma yeni kod gerektirir.
+   Yeni cihaz eklemek eskisini çıkarmaz. Üst menüde Cihazlar ile ayrı ayrı kaldırabilirsin.
+3. Site üzerinden Aktar ile dosya gönder ve indir. Paylaşılan projeleri üst menüden yönet.
+   Varsayılan mobil erişim sınırlıdır. PC’de Cihazlar bölümünde kendi Android uygulaman için
+   PC erişimi açabilir veya kapatabilirsin. Açıkken /masaustu dosyaları listeler, /ps ile
+   PowerShell komutu verebilirsin. Komutu telefonda inceleyip onayla. Pencere denetimi için
+   PC’de Masaüstü menüsünden ilgili pencereleri seç. Terminal Windows hesabının yetkileriyle çalışır.
+4. Android 9 ve üstü için Voxel.apk bu klasördedir. USB ile telefona kopyalayabilir veya PC’de
+   Cihazlar → eşleşen tarayıcının Klasör düğmesiyle açılan yere koyabilirsin. Telefondaki aynı
+   tarayıcıda üst menüden Aktar → Listeyi yenile → Voxel.apk seç. Uygulamayı kur. PC’de yeni kod
+   oluşturup Kodu göster veya Kopyala ile uygulamaya gir. Kamera ile QR tararsan tarayıcı açılır.
+   Android uygulaması ayrı eşleşir. Bu APK yerel anahtarla imzalıdır. Eski GitHub test APK’sı
+   kuruluysa imza farklı olabilir. Kaldırmak uygulama verilerini ve eşleştirmeyi siler.
+5. Uygulamada Aktar → Eşitleme klasörü seç. Yalnızca paylaşacağın dosyalar için ayrı bir klasör
+   oluştur. 1.7 sürümünde otomatik eşitleme yalnızca Android'in kotasız saydığı Wi-Fi ağında
+   çalışır. Bu ağda uygulama öndeyken yaklaşık 12 saniyede bir kontrol edilir. Arka planda
+   otomatik al açıksa bekleyen teslimler yaklaşık dakikada bir kontrol edilir.
+   Mobil veride Voxel arka plana geçtiğinde bağlantıyı kapatır. Öndeyken boşta yaklaşık
+   bir dakika sonra bağlantıyı durdurur. Ekrana dokununca yeniden bağlanır. Sohbet, elle
+   gönderme ve Aktar → Mobil veriyle eşitle işlemleri internet kotanı kullanabilir.
+   PC’de Cihazlar → Klasör
+   aynı paylaşımın yerel kopyasını açar. Android Paylaş menüsünden Voxel’e dosya da ekleyebilirsin.
+6. PC’de Cihazlar → Varsayılan yap ile Android uygulamasını seç. Sağ tık menüsünü kur’a bas.
+   Dosyaya sağ tık → gerekirse Daha fazla seçenek göster → Voxel ile telefona gönder.
+   Menü kaldırma komutu bu klasörde python -B app/gonder.py --remove
+7. “Eşitlenen dosyaları listele”, “notlar.txt dosyasını telefonuma gönder”, “Telefondaki
+   notlar.txt dosyasının adını plan.txt yap” gibi istekler verebilirsin. Düzenleme metin ve kod
+   dosyaları içindir. Dosya başına en fazla 8 GB, cihaz başına en fazla 6000 dosya desteklenir.
+   Büyük dosyalar için iki cihazda yeterli alan bırak. Web tarayıcısı indirmeyi bellekte tutar.
+8. İki taraftaki değişiklikler çakışırsa telefonun sürümü ayrı adla korunur. Tek taraflı silinen
+   dosya diğer taraftan geri gelir. Bu eşitleme tüm cihazı, diğer uygulamaları veya sistem ayarlarını kapsamaz.
+9. Kısa ağ kesintisinde uygulamayı öne getir. Aynı dosya değişmediyse, iki program da açık kaldıysa
+   ve geçici parçalar duruyorsa aktarım kaldığı yerden devam edebilir. PC 10 dakika hareketsiz
+   kalan aktarımı temizler. Tam dosya doğrulanmadan hedefin üzerine yazılmaz.
+
+Bu sayfa modeli telefona indirmez. İstekler bilgisayardaki modele gider. İki tarayıcının
+birbirini bulması için PeerJS ve internet gerekir. Bağlantı sunucuları IP adresi gibi ağ
+bilgilerini görebilir. Mesajlar aktarım öncesinde tarayıcıda şifrelenir. Tailscale gerekmez.
+Bazı kurumsal ağlar veya mobil operatörler WebRTC bağlantısını engelleyebilir. Böyle bir
+durumda iki cihazı ev Wi-Fi ağına al ve sayfayı yenile. Tarayıcı uykuya geçmemeli.
+PC erişimi olan telefon tüm kayıtlı projeleri görebilir. Telefonundaki diğer uygulamaları yönetmez.
+Kod depolayan sitene güvenmediğin komut dosyalarını ekleme. Eşleştirme sadece sana ait cihazlar içindir.
+
+BİLGİSAYAR ARAÇLARI
+
+• + → Belgeler ve medya ile PC’de veri/Medya alanına dosya ekle. PDF, Word, Excel, PowerPoint,
+  metin, resim ve video desteklenir. Çıktılar yeni adla kaydedilir. Yanıtın altında PDF kaydet de var.
+  Telefonda Aktar ile gönder, + → Aktarılan belgeler ve medya ile seç. Video inceleme ilk kareyle
+  sınırlı. Başka bir an için PC’de Kare al seç. Görsel kart ve sabit kareden MP4 üretilebilir.
+• PC’de GEMINI_AYAR.cmd dosyasını aç. Anahtarı gizli alana Ctrl+V ile yapıştır ve kaydet.
+  GEMINI_API_KEY ortam değişkeni varsa önceliklidir. Anahtarı sohbete yazma.
+  Herkese açık bir YouTube bağlantısıyla “izle ve özetle” yaz. Onay verirsen Google’a
+  yalnızca video bağlantısı ve standart özet isteği gider. Uzun videolar yüksek kota tüketebilir.
+  2.048 token sınırı yalnızca yanıt içindir. Google toplam kullanımı bildirirse sohbette görünür.
+  Aynı sohbette son 6 videonun özeti yeniden kullanılır. Yeni istek için bağlantıyla
+  “yeniden izle” yaz. Yeni sohbet bu kayıtları temizler.
+
+• Terminal için ne istediğini yaz veya /ps ile doğrudan PowerShell komutu gönder.
+  Örnek
+  /ps git status --short
+  Çıktıyı konuşmadaki PowerShell satırına basarak aç. Her komut yeni bir işlemde başlar.
+  Süre sınırı PowerShell için 120 saniye, Python testi için 30 saniye. Komut başlatıldığında
+  proje klasöründe çalışır. Windows kullanıcı hesabının yetkileriyle proje dışına ve internete de
+  erişebilir. Bilmediğin komutları gönderme. Terminal işlemleri Geri al ile geri dönmez.
+• Masaüstü için hedef pencereleri önceden aç. Baykuş → Masaüstü → pencereleri seç → Seçimi uygula.
+  “Açık Not Defteri penceresini incele ve boş alana Merhaba yaz.” gibi küçük görevler ver.
+  Seçtiğin pencerelerde işlemler otomatik yapılır. İptal için
+  Esc tuşunu basılı tut. Parola, ödeme veya gizli bilgi içeren pencerelere izin verme.
+  Görüntü tanıma hatalı olabilir. Pencere değiştiyse yeniden seç. En fazla 6 pencere açılır.
+  İşi bitirince Masaüstü → Erişimi kapat. Telefonun terminal ve pencere araçlarına erişimi yoktur.
+
+YEDEKLER VE ÇAKIŞMA
+
+• Varsayılan yedek klasörün Belgeler → Voxel Projeler. Otomatik Drive yüklemesi kapalı.
+  Voxel açılışta etkin projeleri kontrol eder ve dosya kaydı, geri alma veya komut sonrası
+  yedeği günceller. Üst menüde Yedekler → Şimdi yedekle ile elle de başlatabilirsin.
+  Windows açılışında ek hizmet çalışmaz. Voxel kapalıyken yerel değişiklikler takip edilmez.
+• Voxel’in en son kaydından ya da ilk yerel yedekten sonra elle değiştirdiğin dosyada
+  normal düzenleme aracı kendi önerisini “ad (Voxel tarih saat).uzantı” olarak yanına yazar.
+  Önizleme açıkken dosyayı değiştirirsen de asıl dosya kalır. Yedekteki dosyalar için de
+  çakışmada ayrı kopya oluşturulur. Yedekten kaynak projeye otomatik geri yazılmaz.
+  Terminal komutları, Python ve diğer uygulamalar bu korumayı kendiliğinden uygulamaz.
+• Geri al, aynı projede bu oturum sırasında Voxel’in düzenleme aracıyla yaptığı son kaydı
+  geri alır. Eski içerikler veri/yedek içinde bulunur. Kaynaktan sildiğin dosya yedekte kalır.
+• Düzenleme sınırı 200 KB. Yedekleme, desteklenen kod ve varlık dosyalarında dosya başına
+  en fazla 32 MB. Gizli dosyalar, kurulu bağımlılıklar, bağlantılar ve bazı özel dosyalar atlanır.
+  Bu bütün disk yedeği değildir. Özel dosyaları ayrıca proje kökünde .voxelignore içinde belirt.
+  Her satıra örneğin “ozel/” veya “taslak.json” yaz. Filtre tüm sırları tanıyamaz.
+• İleride Drive’a yüklemeyi kendin seçersen Projeler ekranındaki ilgili kutuyu açıp kaydet.
+  Google Drive masaüstü uygulaması bağlı ve Drive’ım → Voxel Projeler erişilebilir olmalı.
+  Yükleme tamamlandı mı diye Drive uygulamasını kontrol et. İzni kapatmak eski yedekleri silmez.
+
+BİLGİ VE EĞİTİM
+
+Alt menüdeki Eğitim bölümünden bilgi klasörüne .md veya .txt not ekleyebilirsin.
+İyi yanıtları Eğitim → Örnek ekle ile kaydet. Önce kontrol et ve gizli bilgileri kaldır.
+Yeni soru benzerse Voxel ilgili örneği bulabilir. Bu, ana modelin ağırlıklarını değiştirmez.
+EGITIM.txt içindeki küçük LoRA deneyi ayrı bir model içindir. Ana modelin eğitimi yapılmadı.
+
+MODEL SEÇİMİ
+
+Model, cevapları üreten bölüm. llama.cpp, onu bilgisayarda çalıştırır. Voxel yerel araçları normal hesap yetkilerinle çalıştırır.
+Çalışma adı Voxel. Kurulu temel model Qwen3.5-9B Uncensored HauhauCS Aggressive Q4_K_M. 9B yaklaşık dokuz milyar parametreyi, Q4 daha az bellek kullanmak için sıkıştırmayı anlatır. 5,63 GB model dosyası, NVIDIA CUDA, 24.576 token hedef çalışma alanı, tek eşzamanlı görev. Gerekirse işlemci ve RAM ile paylaşım yapılır. Küçük bellek profillerinde çalışma alanı 12.288 veya 8.192 olabilir. Görsel ek açılışta denenir. Bellek yetmezse yalnız metne geçer.
+Qwen’in özgün 9B ve 4B sonuçları sırasıyla LiveCodeBench v6 için 65,6 ve 55,8, araç kullanma testi BFCL-V4 için 66,1 ve 50,3. Bunlar kurulu sıkıştırılmış topluluk türevinin sonuçları değildir. Bu sürüm daha az ret vermek üzere değiştirilmiştir. Her isteği yerine getireceği veya her yanıtın doğru olacağı garanti edilemez.
+Bu bilgisayardaki kısa üretim denemelerinde yaklaşık 32–38 token/sn görüldü. Token kelime veya kelime parçası olabilir. Dosya okuma ve ilk yanıt bekleme süresi buna dahil değildir.
+
+Kaynaklar
+https://huggingface.co/Qwen/Qwen3.5-9B
+https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive
+https://www.reddit.com/r/LocalLLaMA/comments/1rrw8df/qwen359b_is_actually_quite_good_for_agentic_coding/
+https://peerjs.com/client/faq
+https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Using_data_channels
