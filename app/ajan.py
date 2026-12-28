@@ -827,6 +827,7 @@ class Session:
                 names=self.names()
                 extra+="\nProje • "+self.root.name+"\n"+project_overview(names,question)
             requested=[]
+            first_snapshot=None
             if verify and local and (coder or first_test):
                 if not coder:names=self.names()
                 if any(n.lower().endswith((".js",".mjs",".cjs",".cs")) for n in names):
@@ -838,6 +839,9 @@ class Session:
                     p=safe_path(self.root,target)
                     if p.is_file() and p.stat().st_size<=2400:
                         extra+="\nOkunmuş test dosyası • "+target+"\n"+self.read_tool(target)
+                        if first_test and not self.mobile and re.search(
+                                r"(?<![\w./-])"+re.escape(target)+r"(?![\w/-])",question.replace("\\","/")):
+                            first_snapshot=(target,self.seen[target])
                         system+="\nThe supplied test file has already been read. Use run_python to run that test in the requested order. Report the exit code."
             if active_tools and not coder:
                 system+="\nAssistant: Takip mesajlarında önceki hedefi ve dosyayı koru. İstenen işlemi araçlarla yap, sonucu doğrula. Projede göreli yollar kullan."
@@ -918,6 +922,7 @@ class Session:
             if local and not progress and (plan or verify):
                 progress=gorev.Progress(query,edit_requested,verify)
                 progress.capture_group(self,question)
+                if first_snapshot:progress.initial[first_snapshot[0]]=first_snapshot[1]
             def remaining():
                 if not progress:return []
                 return progress.pending({normal(p.replace("\\","/")) for p in saved})
@@ -1009,7 +1014,12 @@ class Session:
                 if progress:
                     todo=remaining()
                     if repair and repair.pending:
-                        todo.insert(0,"Önce başarısız testi düzelt ve aynı testi doğrula.")
+                        if repair.changed:
+                            todo.insert(0,"Düzeltmeyi aynı testle doğrula.")
+                        elif repair.target:
+                            todo.insert(0,"Hatanın olası kaynağını incele • "+repair.target)
+                        else:
+                            todo.insert(0,"Önce başarısız testi düzelt ve aynı testi doğrula.")
                     elif verify and not execution and not progress.tests:
                         todo.append("Son sürümü test et.")
                     status="\n".join(todo) or "İsteği sonuçlarla karşılaştır ve eksikleri bildir."
@@ -1078,6 +1088,9 @@ class Session:
                         not (repair and repair.pending) and
                         any(t["function"]["name"]=="run_python" for t in offered)):
                     target=progress.next_test(self.seen)
+                    if (awaiting_test and first_snapshot and progress.tests
+                            and progress.tests[0]==first_snapshot[0]):
+                        target=first_snapshot[0]
                     if target:
                         if target not in self.seen:
                             try:
@@ -1085,7 +1098,8 @@ class Session:
                             except (ValueError,OSError):
                                 pause="Sıradaki test okunamadı • "+target
                                 break
-                        if target in progress.initial and progress.initial[target]!=self.seen[target]:
+                        if target in progress.initial and (progress.initial[target]!=self.seen[target]
+                                or progress.changed_test(self.root,target)):
                             pause="İstenen test görev sırasında değişti. Otomatik çalıştırılmadı • "+target
                             break
                         self.event("step","Sıradaki test • "+target)
@@ -1289,7 +1303,7 @@ class Session:
                                 if pause:
                                     if gorev.passed(execution):execution=None
                                     break
-                                if repair.pending:output+="\n"+repair.hint
+                                if repair.pending:output=repair.failure_context()
                             if progress and fn["name"]=="run_python":
                                 path=normal(args["path"].replace("\\","/"))
                                 progress.record_python(self.root,args["path"],path,execution,bool(repair))

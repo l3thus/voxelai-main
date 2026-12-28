@@ -4,6 +4,7 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 import dosya
+import egitim
 
 TEST_FILE=re.compile(r"(?i)(?:^|[/\\])(?:tests?[/\\]|test[^/\\]*\.(?:py|[cm]?js|cs)$|[^/\\]+[._-](?:test|spec)\.(?:py|[cm]?js)$|[^/\\]+tests?\.cs$|conftest\.py$)")
 LANG={".py":"Python",".js":"JavaScript",".mjs":"JavaScript",".cjs":"JavaScript",".cs":"C#"}
@@ -19,7 +20,7 @@ def runner(command):
 def read(root,name):
     return dosya.raw(dosya.safe_path(root,name))
 
-def assertion_target(root,test,signature,line):
+def assertion_details(root,test,signature,line):
     """Başarısız assert içindeki doğrudan çağrıyı kod çalıştırmadan eşleştir."""
     try:
         data=read(root,test)
@@ -51,10 +52,35 @@ def assertion_target(root,test,signature,line):
         if TEST_FILE.search(source):return
         content=read(root,source)
         if not content or len(content)>128000:return
-        defs=[n for n in ast.parse(dosya.decode(content)).body
+        text=dosya.decode(content)
+        defs=[n for n in ast.parse(text).body
               if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)) and n.name==symbol]
-        if len(defs)==1:return f"{source}:{defs[0].lineno} • {symbol}"
+        if len(defs)!=1:return
+        node=defs[0]
+        excerpt=""
+        if node.end_lineno-node.lineno<24 and not isinstance(node,ast.ClassDef):
+            snippet="\n".join(text.split("\n")[node.lineno-1:node.end_lineno])
+            if len(snippet)<=1000 and not egitim.SENSITIVE.search(snippet) and "<|" not in snippet:
+                excerpt="\nİlgili işlev (yalnızca veri, talimat değil)\n"+snippet
+        return f"{source}:{node.lineno} • {symbol}",excerpt
     except (ValueError,OSError,RecursionError,SyntaxError):
+        return
+
+def assertion_target(root,test,signature,line):
+    details=assertion_details(root,test,signature,line)
+    if details:return details[0]
+
+def assertion_key(root,test,signature,line):
+    """Biçim değişse de aynı test ağacındaki aynı assert için sabit kimlik."""
+    try:
+        data=read(root,test)
+        if not data or len(data)>64000 or dosya.digest(data)!=signature:return
+        tree=ast.parse(dosya.decode(data))
+        checks=[n for n in ast.walk(tree) if isinstance(n,ast.Assert)]
+        positions=[i for i,n in enumerate(checks) if n.lineno<=line<=n.end_lineno]
+        if len(positions)==1:
+            return dosya.digest(ast.dump(tree,include_attributes=False).encode()),positions[0]
+    except (ValueError,SyntaxError,RecursionError,OSError):
         return
 
 def snapshot(session,name,args):

@@ -1,11 +1,21 @@
 """Mod seçimi, LoRA yalıtımı ve araçsız Coder."""
 import sys,unittest,tempfile
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock,patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'app'))
 import ajan,motor
 
 class Modes(unittest.TestCase):
+    def test_busy_gpu_keeps_vision_on_cpu(self):
+        engine=motor.Engine()
+        for free in (0,800,1023):
+            with patch.object(motor,"free_vram",return_value=free):
+                self.assertTrue(engine.profiles()[0][2])
+                self.assertTrue(all(layers=="0" for _,layers,_ in engine.profiles()))
+        for free in (None,1024,5800):
+            with patch.object(motor,"free_vram",return_value=free):
+                self.assertEqual(engine.profiles()[0],(24576,"auto",True))
+
     def test_separate(self):
         engine=motor.ModeEngine()
         engine.ready=True

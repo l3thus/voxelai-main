@@ -94,7 +94,38 @@ class Jobs(unittest.TestCase):
         self.assertIn("test_hesap.py:2",repair.hint)
         self.assertIn("hesap.py:1",repair.hint)
         self.assertIn("toplam",repair.hint)
+        self.assertIn("return a-b",repair.hint)
         self.assertNotIn("hesap.py",self.s.seen)
+
+    def test_source_excerpt_limits(self):
+        data=(self.root/"test_hesap.py").read_bytes()
+        for body in ('password="gizli"','x="<|user|>"','x=1\n    '*26,'x="'+('a'*1000)+'"'):
+            self.source.write_text("def toplam(a,b):\n    "+body+"\n    return 0","utf8")
+            name,hint=kanit.assertion_details(self.root,"test_hesap.py",dosya.digest(data),2)
+            self.assertIn("toplam",name)
+            self.assertEqual(hint,"")
+
+    def test_long_failure_keeps_evidence_once(self):
+        repair=gorev.Repair()
+        result="Çıkış kodu 1\n"+"x"*11500+"\nAssertionError: beklenen 123"
+        repair.result(self.s,"run_python",{"path":"test_hesap.py"},result)
+        context=repair.failure_context()
+        self.assertLess(len(context),3000)
+        self.assertEqual(context.count("beklenen 123"),1)
+        self.assertIn("Çıkış kodu 1",context)
+        self.assertEqual(repair.failure,result)
+
+    def test_benchmark_answers_are_unique(self):
+        from testler.onarim_9b import CASES
+        # Yalnız sabit alıştırma kodları kullanılır. Model yanıtı yürütülmez.
+        for name,params,body,check,options,key in CASES:
+            matches=[]
+            for label,expr in zip("XABCD",[body.rsplit("return ",1)[1]]+options):
+                source=f"def {name}({params}):\n    "+body.rsplit("return ",1)[0]+"return "+expr
+                env={"__builtins__":{"min":min,"max":max,"abs":abs}}
+                exec(source,env)
+                if eval(check,env):matches.append(label)
+            self.assertEqual(matches,[key],name)
 
     def test_different_assertions_do_not_share_memory(self):
         test=self.root/"test_hesap.py"
@@ -109,6 +140,17 @@ class Jobs(unittest.TestCase):
         self.assertIn("hesap.py:1",second.hint)
         self.assertNotEqual(first,second.stamp)
         self.assertNotIn("Önceki düzeltmeden ipucu",str(self.s.messages))
+
+    def test_memory_follows_formatting_but_not_changed_expectations(self):
+        test=self.root/"test_hesap.py"
+        original=test.read_text("utf8")
+        self.ask([PLAN,RUN,READ,tool("edit_file","hesap.py",old="a-b",new="a+b"),RUN,END])
+        self.source.write_text("def toplam(a,b):return a-b\n","utf8")
+        for text,expected in (("# not\n\n"+original,True),(original.replace("==5","==4"),False)):
+            self.s=ajan.Session(self.engine,root=self.root,automatic=True)
+            test.write_text(text,"utf8")
+            self.ask([PLAN,RUN,END,END])
+            self.assertEqual("Önceki düzeltmeden ipucu" in str(self.s.messages),expected)
 
     def test_failed_group_does_not_teach(self):
         (self.root/"test_diger.py").write_text("assert 3==4","utf8")
@@ -396,6 +438,26 @@ class Jobs(unittest.TestCase):
         self.assertIn("assert", (self.root/"test_hesap.py").read_text())
         self.assertEqual(self.memo.settings()["count"],1)
 
+    def test_early_finish_starts_only_explicit_first_test(self):
+        q="Önce test_hesap.py dosyasını çalıştır. hesap.py dosyasını düzelt."
+        fix=tool("edit_file","hesap.py",old="a-b",new="a+b")
+        answer=self.ask([PLAN,END,READ,fix,END,END],q)
+        self.assertEqual(answer,END["content"])
+        self.assertEqual([m["detail"].splitlines()[0] for m in self.s.messages
+                          if m["text"].startswith("Python çalıştı")],["Çıkış kodu 1","Çıkış kodu 0"])
+        self.assertTrue(any("hesap.py:1" in m.get("detail","") for m in self.s.messages
+                            if m["text"]=="Plan güncellendi"))
+
+    def test_early_finish_does_not_run_changed_first_test(self):
+        def actions():
+            yield PLAN
+            (self.root/"test_hesap.py").write_text("assert 1==1","utf8")
+            yield END
+            yield END
+        answer=self.ask(actions(),"Önce test_hesap.py dosyasını çalıştır. hesap.py dosyasını düzelt.")
+        self.assertNotIn("Python çalıştı",str(self.s.messages))
+        self.assertNotIn("Bitti",answer)
+
     def test_do_not_run_does_not_plan_a_test(self):
         self.ask([PLAN,END,END],"hesap.py dosyasını incele ve düzelt ama test etme.")
         self.assertNotIn("run_python",[t["function"]["name"] for t in self.engine.chat.call_args.args[1]])
@@ -447,6 +509,27 @@ class Jobs(unittest.TestCase):
         self.assertEqual(item["meta"]["excluded"],"undo")
         restored=astra.api(self.s,"training",dict(id=item["id"],action="restore"))
         self.assertEqual(restored["excluded"],0)
+
+    def test_reuses_only_matching_verified_repair(self):
+        self.memo.settings(training=True)
+        original=self.source.read_text("utf8")
+        fix=tool("edit_file","hesap.py",old="a-b",new="a+b")
+        self.ask([PLAN,RUN,READ,fix,RUN,END])
+        def retry(code,expect):
+            self.source.write_text(code,"utf8")
+            self.s=ajan.Session(self.engine,root=self.root,automatic=True)
+            self.ask([PLAN,RUN,END,END])
+            hint=self.s.resume["repair"].hint
+            self.assertEqual("return a+b" in hint,expect)
+            self.assertEqual(self.source.read_text("utf8"),code)
+        retry(original,True)
+        retry(original.replace("a-b","a*b"),False)
+        self.memo.settings(training=False)
+        retry(original,False)
+        self.memo.settings(training=True)
+        item=egitim.manage(self.memo.examples,{})["items"][0]
+        egitim.manage(self.memo.examples,dict(action="exclude",id=item["id"]))
+        retry(original,False)
 
     def test_multi_file(self):
         self.memo.settings(training=True)

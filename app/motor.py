@@ -24,6 +24,17 @@ VISION = BASE / "model" / "voxel-vision.gguf"
 FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 JOB = None
 
+def free_vram():
+    """En boş NVIDIA kartındaki MiB. Sorgu desteklenmiyorsa otomatik ayarı koru."""
+    if os.name!="nt":return None
+    try:
+        exe=Path(os.environ["SystemRoot"])/"System32"/"nvidia-smi.exe"
+        result=subprocess.run([str(exe),"--query-gpu=memory.free","--format=csv,noheader,nounits"],
+                              capture_output=True,timeout=2,check=True,creationflags=FLAGS)
+        return max(int(n) for n in result.stdout.splitlines())
+    except (OSError,subprocess.SubprocessError,ValueError,KeyError):
+        return None
+
 
 def child_guard():
     # Keep only our server helpers in a job, never the user's browser or editor.
@@ -103,6 +114,12 @@ class Engine:
     def select_adapter(self,coder,params):
         pass
 
+    def profiles(self):
+        available=free_vram()
+        if available is not None and 0<=available<1024:
+            return [(12288,"0",True),(8192,"0",False)]
+        return [(24576,"auto",True),(12288,"auto",True),(12288,"auto",False),(8192,"24",False),(8192,"0",False)]
+
     def start(self):
         model = QWEN if self.trained else MODEL
         if self.trained and not (model.is_file() and all(x.is_file() for x in self.adapter_paths())):
@@ -111,8 +128,7 @@ class Engine:
         if not EXE.is_file() or not model.is_file():
             self.status = "Model veya motor eksik. KURULUM.txt dosyasını kontrol et."
             return
-        profiles = [(24576,"auto",True),(12288,"auto",True),(12288,"auto",False),(8192,"24",False),(8192,"0",False)]
-        for ctx, layers,vision in profiles:
+        for ctx, layers,vision in self.profiles():
             if vision and not VISION.is_file():
                 continue
             self.vision=vision
