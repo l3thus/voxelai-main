@@ -19,6 +19,44 @@ def runner(command):
 def read(root,name):
     return dosya.raw(dosya.safe_path(root,name))
 
+def assertion_target(root,test,signature,line):
+    """Başarısız assert içindeki doğrudan çağrıyı kod çalıştırmadan eşleştir."""
+    try:
+        data=read(root,test)
+        if not data or len(data)>64000 or dosya.digest(data)!=signature:return
+        tree=ast.parse(dosya.decode(data))
+        checks=[n for n in ast.walk(tree) if isinstance(n,ast.Assert)
+                and n.lineno<=line<=n.end_lineno]
+        if len(checks)!=1:return
+        calls=[n.func for n in ast.walk(checks[0].test) if isinstance(n,ast.Call)]
+        links=set()
+        for node in tree.body:
+            if isinstance(node,ast.ImportFrom) and not node.level and node.module:
+                for alias in node.names:
+                    if any(isinstance(c,ast.Name) and c.id==(alias.asname or alias.name) for c in calls):
+                        links.add((node.module,alias.name))
+            elif isinstance(node,ast.Import):
+                for alias in node.names:
+                    for c in calls:
+                        if (isinstance(c,ast.Attribute) and isinstance(c.value,ast.Name)
+                                and c.value.id==(alias.asname or alias.name)):
+                            links.add((alias.name,c.attr))
+        if len(links)!=1:return
+        module,symbol=links.pop()
+        relative=Path(*module.split(".")).with_suffix(".py")
+        paths={relative,Path(test).parent/relative}
+        matches=[p for p in paths if dosya.safe_path(root,p.as_posix()).is_file()]
+        if len(matches)!=1:return
+        source=matches[0].as_posix()
+        if TEST_FILE.search(source):return
+        content=read(root,source)
+        if not content or len(content)>128000:return
+        defs=[n for n in ast.parse(dosya.decode(content)).body
+              if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)) and n.name==symbol]
+        if len(defs)==1:return f"{source}:{defs[0].lineno} • {symbol}"
+    except (ValueError,OSError,RecursionError,SyntaxError):
+        return
+
 def snapshot(session,name,args):
     if name=="run_python":
         test=args["path"]
@@ -65,7 +103,14 @@ def python_check(code,output):
             isinstance(n,ast.Assert) or (isinstance(n,ast.Attribute) and n.attr.startswith("assert"))
             for n in ast.walk(tree)))
     # Tanımlanıp hiç çağrılmayan test fonksiyonu kanıt sayılmaz.
-    return any(isinstance(n,ast.Assert) and not isinstance(n.test,ast.Constant) for n in tree.body)
+    for node in tree.body:
+        if isinstance(node,ast.Raise):return False
+        if isinstance(node,ast.Expr) and isinstance(node.value,ast.Call):
+            fn=node.value.func
+            if ((isinstance(fn,ast.Name) and fn.id in {"quit","exit"}) or
+                    (isinstance(fn,ast.Attribute) and fn.attr in {"exit","_exit"})):return False
+        if isinstance(node,ast.Assert) and not isinstance(node.test,ast.Constant):return True
+    return False
 
 def passed(kind,output):
     if not re.match(r"^Çıkış kodu 0(?:\s|$)",output):return False

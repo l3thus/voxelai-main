@@ -347,6 +347,44 @@ class Jobs(unittest.TestCase):
         self.assertFalse({"edit_file","write_file"}&names)
         self.assertEqual(self.memo.settings()["count"],0)
 
+    def test_natural_turkish_repair(self):
+        fix=tool("edit_file","hesap.py",old="a-b",new="a+b")
+        answer=self.ask([PLAN,tool("read_file","test_hesap.py"),RUN,READ,fix,END,END],
+                        "Önce testlerini yap ve hataları düzelt.")
+        self.assertEqual(answer,END["content"])
+        self.assertEqual([m["detail"].splitlines()[0] for m in self.s.messages
+                          if m["text"].startswith("Python çalıştı")],["Çıkış kodu 1","Çıkış kodu 0"])
+
+    def test_generic_test_request_rejects_empty(self):
+        (self.root/"test_hesap.py").write_text("pass","utf8")
+        answer=self.ask([tool("read_file","test_hesap.py"),RUN,END],"Testleri yapar mısın?")
+        self.assertIn("doğrulanamadı",answer)
+        self.assertNotIn("Bitti",answer)
+
+    def test_do_not_run_turkish(self):
+        for ending in ("testlerini yapma", "testlerini de yapma", "testleri yapmadan", "test etme", "testleri çalıştırmayın"):
+            with self.subTest(ending=ending):
+                self.s.reset()
+                self.ask([PLAN,END,END],"hesap.py dosyasını incele ve düzelt ama "+ending+".")
+                names={t["function"]["name"] for t in self.engine.chat.call_args.args[1]}
+                self.assertFalse(names & {"run_python","powershell"})
+
+    def test_unreachable_assertion(self):
+        for stop in ("raise SystemExit(0)","import sys; sys.exit(0)","quit()"):
+            self.assertFalse(kanit.python_check(stop+"\nassert 1==2","Çıkış kodu 0"))
+
+    def test_ambiguous_assertion_has_no_hint(self):
+        code=b"from hesap import toplam\nfrom fiyat import kdv\nassert toplam(2,3)==kdv(5)\n"
+        (self.root/"test_hesap.py").write_bytes(code)
+        self.assertIsNone(kanit.assertion_target(self.root,"test_hesap.py",dosya.digest(code),3))
+        self.assertIsNone(kanit.assertion_target(self.root,"test_hesap.py","stale",3))
+
+    def test_explicit_python_runner_still_tracks_filename(self):
+        (self.root/"test_diger.py").write_text("assert 2==2","utf8")
+        answer=self.ask([tool("read_file","test_diger.py"),tool("run_python","test_diger.py"),END,END],
+                        "test_hesap.py dosyasını run_python ile tekrar çalıştır.")
+        self.assertIn("Test et • test_hesap.py",answer)
+
     def test_first_test_before_writes_and_unchanged_test(self):
         q="Önce test_hesap.py dosyasını run_python ile çalıştır. hesap.py dosyasını düzelt ve aynı testi tekrar çalıştır. Test dosyasını değiştirme."
         fix=tool("edit_file","hesap.py",old="a-b",new="a+b")

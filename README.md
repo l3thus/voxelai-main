@@ -14,3 +14,11 @@ Windows için yerel yapay zekâ asistanı. Masaüstü uygulaması ve tarayıcı 
 - `testler/` Python ve JavaScript testlerini içerir.
 - `Atolye/` kod düzenleme denemeleri için örnek projedir.
 - `Egitim9B/` ve `Astra63/` eğitim ve değerlendirme betiklerini içerir. Eğitim verileri, model ağırlıkları ve yerel çıktılar ayrı tutulur.
+
+## Coder ile hata düzeltme
+
+Örnek istek — “Önce test_sepet.py dosyasını çalıştır. sepet.py içindeki hatayı düzelt. test_sepet.py ve test_stok.py dosyalarını tekrar çalıştır. Testleri değiştirme.”
+
+Voxel, Python hata izindeki test satırını bulur. Başarısız `assert` tek bir yerel tanıma bağlanabiliyorsa ilgili dosyayı ve satırı incelemeyi önerir. Bu ipucu dosyaya yazma izni vermez. Proje hafızası açıksa düzeltme ipucunu görev doğrulandıktan sonra saklar. Aynı test dosyasının farklı satırlarındaki hatalar ayrı değerlendirilir.
+
+Görev döngüsünü sınamak için Windows üzerinde `python -X utf8 -B -m unittest testler.test_gorev` çalıştırın. [Altı örnek senaryo](testler/gorevler.json) boş test, çağrılmayan fonksiyon, yanlış dosya ve çoklu test sonuçlarını kapsar. Bu testlerde model yanıtları sabittir ve Python dosyaları geçici projelerde çalışır. Gerçek model için ayrı bir [9B denemesi](testler/ajan_gercek.py) bulunur.

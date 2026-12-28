@@ -209,9 +209,11 @@ class ConversationTests(unittest.TestCase):
     def test_empty_after_test(self):
         def call(fn):
             return {"tool_calls":[{"id":fn,"function":{"name":fn,"arguments":{"path":"test_ornek.py"}}}]}
-        self.engine.chat.side_effect=[call("read_file"),call("run_python"),{"content":""}]
-        self.s.use=Mock(side_effect=["print(5)","Çıkış kodu 0\nOK"])
-        self.assertIn("Test geçti",self.ask("test_ornek.py çalıştır"))
+        for code,expected in (("print(5)","doğrulanamadı"),("assert 2+3==5","Test geçti")):
+            self.s.reset()
+            (self.project/"test_ornek.py").write_text(code,"utf8")
+            self.engine.chat.side_effect=[call("read_file"),call("run_python"),{"content":""}]
+            self.assertIn(expected,self.ask("test_ornek.py çalıştır"))
 
     def test_real_receipt(self):
         self.decide("Masaüstündeki ekran görüntüsü 2026-11-29 telefonuma gönder","desktop",True)

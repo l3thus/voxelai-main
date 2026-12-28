@@ -211,12 +211,15 @@ class SyncTests(unittest.TestCase):
         s.engine.chat.side_effect=[final,final]
         s.work(question,"coder","")
         self.assertIn("doğrulanamadı",s.messages[-1]["text"])
-        for code in (1,0):
-            (self.root/"test_hesap.py").write_text(f"raise SystemExit({code})")
+        for source,code,expected in (("raise SystemExit(1)",1,"başarısız"),
+                                     ("raise SystemExit(0)",0,"doğrulanamadı"),
+                                     ("assert 3+2==5",0,"Test geçti.")):
+            (self.root/"test_hesap.py").write_text(source)
             s.engine.chat.side_effect=[call("read_file"),call("run_python"),final]
             s.work(question,"coder","")
-            self.assertIn(f"Çıkış kodu {code}",s.messages[-2]["detail"])
-            self.assertIn("başarısız" if code else "Test geçti.",s.messages[-1]["text"])
+            run=next(m for m in reversed(s.messages) if m["text"].startswith("Python çalıştı"))
+            self.assertIn(f"Çıkış kodu {code}",run["detail"])
+            self.assertIn(expected,s.messages[-1]["text"])
         self.assertFalse(ajan.test_run("powershell",{"command":"Get-Content test_hesap.py"}))
         self.assertTrue(ajan.test_run("powershell",{"command":"python -m unittest discover"}))
         s.engine.chat.side_effect=[{"content":"Çalıştırmadım."}]

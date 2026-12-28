@@ -46,8 +46,11 @@ FOLLOW=re.compile(r"^(?:peki[ ,]+)?(?:bunu|buna|bunun|bunda|bunlari|bundan|boyle
 NEW_TOPIC=re.compile(r"^(?:yeni konu|konuyu degistir|baska (?:bir )?soru|neyse|bosver|oncekini unut)\b")
 READ_ONLY=re.compile(r"\b(?:(?:sadece|yalnizca) (?:incele|oku|acikla|anlat|analiz et)|(?:dosya\w*|kodu|hicbir seyi) degistirme|degisiklik yapma|salt okunur|read.only|do not (?:edit|modify))\b")
 DEVICE_LIST=re.compile(r"(?:bana )?(?:telefondaki|telefonumdaki|esitlenen|paylasilan|esitleme klasorundeki) dosyalari (?:listele|goster)[.!?]*")
-TEST_REQUEST=re.compile(r"\b(?:test[\w.-]*(?: dosya(?:sini|larini))?(?: de| da)?(?: run_python ile)?(?: tekrar| yeniden)? calistir(?:ir misin|in|ip)?|test et|run (?:the )?tests?)\b")
-NO_RUN=re.compile(r"\b(?:calistirma(?:yin|dan)?|test etme(?:yin|den)?|do not run|don't run)\b")
+TEST_NOUN=r"test(?:i|ini|ler(?:i|ini)?)?"
+TEST_REQUEST=re.compile(
+    rf"\b(?:test[\w.-]*(?: dosya(?:sini|larini))?\s+{gorev.RUN_MODIFIERS}calistir{gorev.RUN_SUFFIX}"
+    rf"|{TEST_NOUN}\s+(?:de |da )?yap(?:ar misin(?:iz)?|in|ip)?|test (?:et|edin|edip|eder misin(?:iz)?)|run (?:the )?tests?)\b")
+NO_RUN=re.compile(rf"\b(?:calistirma(?:yin|dan)?|{TEST_NOUN}\s+(?:de |da )?yapma(?:yin|dan)?|test etme(?:yin|den)?|do not run|don't run)\b")
 TEST_COMMAND=re.compile(r"(?:^|[\s/\\])(?:pytest|unittest|ctest|jest|vitest|test|tests|test[-_.][^\s]+|[^\s]+[._-]test[._-][^\s]+)(?:\b|$)",re.I)
 RESUME=re.compile(r"(?:tamam[ ,]+)?(?:(?:kaldigin yerden|isin bitene kadar|bitirene kadar|bitene kadar) )?"
                   r"(?:devam|devam et|surdur)(?:[ ,]+(?:daha )?(?:izin almana gerek yok|bana sorma))?[.!?]*")
@@ -913,10 +916,8 @@ class Session:
             saved=resume["saved"] if resume else []
             progress=resume.get("progress") if resume else None
             if local and not progress and (plan or verify):
-                candidate=gorev.Progress(query,edit_requested,verify)
-                if plan or candidate.tests:
-                    progress=candidate
-                    progress.capture_group(self,question)
+                progress=gorev.Progress(query,edit_requested,verify)
+                progress.capture_group(self,question)
             def remaining():
                 if not progress:return []
                 return progress.pending({normal(p.replace("\\","/")) for p in saved})
