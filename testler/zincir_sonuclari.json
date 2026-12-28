@@ -1,0 +1,249 @@
+{
+  "model": "Qwen3.5-9B-Q4_K_M.gguf",
+  "adapter": "LoRA 500",
+  "ctx": 12288,
+  "seed": 42,
+  "temperature": 0,
+  "thinking": false,
+  "baseline": [
+    {
+      "task": "paket",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return (x + y - 1) % y",
+          "invalid": true
+        }
+      ],
+      "passed": false,
+      "seconds": 7.3
+    },
+    {
+      "task": "tutar",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return x * y + 3",
+          "invalid": true
+        }
+      ],
+      "passed": false,
+      "seconds": 4.9
+    },
+    {
+      "task": "zaman",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return x // 2 * y"
+        },
+        {
+          "file": "alt.py",
+          "answer": "return x // 2 + y"
+        }
+      ],
+      "passed": false,
+      "seconds": 10.6
+    },
+    {
+      "task": "mesafe",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return x + y * 2"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return n * y + 1",
+          "invalid": true
+        }
+      ],
+      "passed": false,
+      "seconds": 9.6
+    },
+    {
+      "task": "sayac",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return (x + 4) * y"
+        },
+        {
+          "file": "alt.py",
+          "answer": "return (x + 4) / y",
+          "invalid": true
+        }
+      ],
+      "passed": false,
+      "seconds": 11.5
+    },
+    {
+      "task": "stok",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return x + y // 2",
+          "invalid": true
+        }
+      ],
+      "passed": false,
+      "seconds": 4.5
+    },
+    {
+      "task": "oran",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return x // y + 2"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return n * n + y",
+          "invalid": true
+        }
+      ],
+      "passed": false,
+      "seconds": 9.1
+    },
+    {
+      "task": "denge",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return (x + y) * 3"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return n - (y * 3)",
+          "invalid": true
+        }
+      ],
+      "passed": false,
+      "seconds": 11.0
+    }
+  ],
+  "dev": [
+    {
+      "task": "paket",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return (x + y - 1) // y"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return n * y - x"
+        }
+      ],
+      "passed": true,
+      "seconds": 13.0
+    },
+    {
+      "task": "tutar",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return x * y - 3"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return n % 5 + y"
+        }
+      ],
+      "passed": true,
+      "seconds": 11.3
+    },
+    {
+      "task": "zaman",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return x * 2 + y"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return (n - 1) // y"
+        }
+      ],
+      "passed": true,
+      "seconds": 11.3
+    },
+    {
+      "task": "mesafe",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return x + y * 2"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return n - y + 1"
+        }
+      ],
+      "passed": true,
+      "seconds": 10.9
+    }
+  ],
+  "holdout": [
+    {
+      "task": "sayac",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return (x + 4) % y"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return n + x * y"
+        }
+      ],
+      "passed": true,
+      "seconds": 11.2
+    },
+    {
+      "task": "stok",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return x - y // 2"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return (n + 3) // y"
+        }
+      ],
+      "passed": true,
+      "seconds": 11.2
+    },
+    {
+      "task": "oran",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return x // y + 2"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return n * n - x"
+        }
+      ],
+      "passed": true,
+      "seconds": 10.6
+    },
+    {
+      "task": "denge",
+      "actions": [
+        {
+          "file": "alt.py",
+          "answer": "return (x + y) * 3"
+        },
+        {
+          "file": "ana.py",
+          "answer": "return n % (y * 2)"
+        }
+      ],
+      "passed": true,
+      "seconds": 12.6
+    }
+  ]
+}

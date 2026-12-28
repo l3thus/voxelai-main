@@ -283,7 +283,8 @@ class Lessons:
 
 
 class Repair:
-    def __init__(self):
+    def __init__(self,*,diagnose=True):
+        self.diagnose=diagnose
         self.pending=None
         self.failed=0
         self.changed=set()
@@ -441,7 +442,7 @@ class Repair:
                 if test_line:
                     self.hint+=f"\nBaşarısız test satırı • {path}:{test_line}"
                     if error=="AssertionError":
-                        details=kanit.assertion_details(session.root,path,signature,test_line)
+                        details=kanit.assertion_details(session.root,path,signature,test_line,diagnose=self.diagnose)
                         if details:
                             target,excerpt=details
                             self.target=target
