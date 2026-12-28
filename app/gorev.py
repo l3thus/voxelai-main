@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 import dosya
 import egitim
+import kaynak
 
 CHANGE=re.compile(r"\b(?:duzelt|onar|gider|degistir|ekle|uygula|gelistir|yaz|olustur|guncelle|kaydet|refactor|fix|implement|create|update|edit|repair)(?:ir|in|iver|ip|up|erek|arak|mek|mak)?\b")
 DENY_CHANGE=re.compile(r"\b(?:duzeltme|degistirme|dokunma|duzenleme|yazma|sadece calistir|yalnizca calistir|do not edit|don't edit)\b")
@@ -70,6 +71,8 @@ class Progress:
         self.written={}
         self.failed_edits={}
         self.verify=verify
+        self.sources=kaynak.Sources(query if edit else "")
+        self.targets.extend(self.sources.outputs)
 
         for group,action in GROUP.findall(query.replace("\\","/")):
             batch=[]
@@ -144,6 +147,8 @@ class Progress:
         self.passed_tests.add(key)
 
     def stale(self,root):
+        changed=self.sources.stale(root)
+        if changed:return changed
         for path,expected in self.evidence.items():
             try:
                 if dosya.digest(kanit.read(root,path))!=expected:return path

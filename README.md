@@ -43,3 +43,26 @@ Her projede iki dosyada birer yanlış aritmetik işleç vardır. Deney betiği 
 Tanı modülü en az iki ayrı girdiyi karşılaştırır. Sınırlı tamsayı ifadelerinde tek bir uygun düzeltme bulursa modele ipucu verir. Öneri oluştururken proje kodu çalıştırılmaz. Son doğrulama gerçek testle yapılır.
 
 [Kayıtlı ölçümde](testler/zincir_sonuclari.json) aynı 9B ve LoRA 500 ile geliştirme grubunda 0/4 → 4/4, ayrılmış grupta 0/4 → 4/4 görev tamamlandı. Bu deney, aritmetik onarımda model ve tanı aracının birlikte başarısını ölçer. Araç seçimini, serbest proje geliştirmeyi veya modelin genel zekâsını ölçmez.
+
+## Aritmetik dışı akıl yürütme
+
+Voxel açık Türkçe koşullarda bir durumun zorunlu, mümkün veya kurallarla çelişkili olduğunu denetler. Örneğin “Kuzey için Batı gerekir. Batı için Doğu gerekir. Doğu pasif. Kuzey aktif olabilir mi?” sorusunda son koşul iki bağımlılıktan geriye doğru izlenir. Denetim, açık veya kapalı durumları ve ikili kuralları destekler. Anlaşılamayan bir öncül varsa kısmi sonuç üretmez.
+
+Birden fazla proje kaydından sonuç çıkarırken hedef dosyayı açıkça belirtin. Örneğin “Projedeki kayıtlardan siparişin geçerli teslim noktasını bul. Teslim.txt dosyasına yalnız kodu yaz ve test_bicim.py dosyasını çalıştır.” Voxel okuduğu kaynakları ve çıktı dosyasını takip eder. Kaynak değişmişse önceki sonuç geçerliliğini kaybeder.
+
+### Yerel ölçümleri tekrarlama
+
+Her komut modeli ayrı yükler. Aynı adaptör ve cihazla sırayla çalıştırın.
+
+```powershell
+python -X utf8 -B testler/mantik_9b.py --baseline
+python -X utf8 -B testler/mantik_9b.py
+python -X utf8 -B testler/bagimsiz_9b.py all --baseline
+python -X utf8 -B testler/bagimsiz_9b.py all
+```
+
+Mantık deneyinde 9B sekiz soruya kısa serbest yanıt verir. Belge deneyinde her görev için üç ilgili dosya, bir eski kayıt ve yalnız biçimi sınayan bir Python testi oluşturulur. Model hangi dosyayı okuyacağını, ne yazacağını ve testi ne zaman çalıştıracağını seçer. Başarı için üç kaynağın son kayıttan önce okunması, doğru içeriğin yazılması ve son kayıttan sonra testin geçmesi gerekir. Beklenen cevap modele veya biçim testine verilmez.
+
+Ölçümler geçici klasörde, düşünme kapalı, sıcaklık 0 ve sabit plan taslağıyla yapılır. Belge deneyinde en fazla dokuz adım ve dört araç kullanılabilir. Yalnızca çıktı dosyasına yazma ve sabit testi çalıştırma izni vardır. Bu koşullar günlük kullanımdaki tüm araçları kapsamaz.
+
+[Gerçek 9B ölçüm kayıtları](testler/bagimsiz_sonuclari.json) her görev için önceki ve sonraki sonuçları içerir. Mantık yanıtlarında ilk satır karşılaştırılır. Aynı LoRA 500 ile sekiz soruda doğru yanıt sayısı üçten sekize çıktı. Ölçüm, modelin yerel denetim araçlarıyla birlikte bu örneklerdeki başarısını gösterir. Ağırlıklar değişmedi.

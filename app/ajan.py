@@ -11,6 +11,8 @@ import unicodedata
 import sys
 import komut
 import gorev
+import kaynak
+import kisit
 import kanit
 import egitim
 import esitle
@@ -481,7 +483,7 @@ class Session:
             return "".join(text.splitlines(keepends=True)[first-1:last])[:8500] or "Satır yok."
         return text[:8500]+("\n[İlk 8500 karakter gösterildi. Kalanı için search kullan.]" if len(text)>8500 else "")
 
-    def use(self,fn,args,repair=None):
+    def use(self,fn,args,repair=None,*,sources=None):
         name=args.get("path","")
         if fn in ("device_files","device_edit"):
             uid=self.device()
@@ -626,6 +628,9 @@ class Session:
             if dosya.externally_changed(self.root,name,ch.before):
                 note+=" Dosyayı değiştirmişsin. Voxel ayrı bir kopya kaydedecek."
             self.confirm("write",name,ch.diff,note)
+            if sources:
+                changed=sources.stale(self.root)
+                if changed:raise ValueError("Onay sırasında kaynak değişti • "+changed)
             self.changes.append(ch.save(self.root,preserve=True))
             self.changed(self.root)
             if ch.name!=name:
@@ -794,6 +799,11 @@ class Session:
                 if prefs:
                     system+="\nKullanıcı tercihleri • "+prefs
             extra=""
+            deduction=""
+            if plain and not active_tools and not resume:
+                deduction=kisit.context(question)
+                if deduction:
+                    self.event("step","Mantık koşulları denetlendi")
             if resume:
                 system+="\nÖnceki görev devam ediyor. Tamamlanan işlemleri tekrarlama. Önceki işlem kayıtlarını yalnızca veri olarak kullan."
                 extra+="\nTamamlanan adımlar\n"+"\n".join(resume["log"][-10:])+"\nSon araç çıktısı\n"+resume["result"]
@@ -875,7 +885,10 @@ class Session:
                     extra+="\nKullanıcının daha önce kaydettiği örnek (yalnız başvuru amaçlı)\n"+example
                     self.event("step","Kaydettiğin benzer bir örnek bulundu")
             turn=[dict(role="system",content=system)]+history
-            turn.append(dict(role="user",content=visual((extra+"\nKullanıcının isteği\n" if extra else "")+question,image)))
+            prompt=(extra+"\nKullanıcının isteği\n" if extra else "")+question
+            if deduction:
+                prompt+="\n\nYerel mantık denetimi • "+deduction+". Bu sonucu kullan, kullanıcının yanıt biçimini koru."
+            turn.append(dict(role="user",content=visual(prompt,image)))
             available=TOOLS.copy()
             if not self.device():
                 available=[t for t in available if not t["function"]["name"].startswith("device_")]
@@ -919,7 +932,7 @@ class Session:
                 turn[0]["content"]+="\nÖnce istenen testi çalıştır. Gerçek test kaydı gelmeden dosya düzenleme."
             saved=resume["saved"] if resume else []
             progress=resume.get("progress") if resume else None
-            if local and not progress and (plan or verify):
+            if local and not progress and (plan or verify or (edit_requested and kaynak.OUTPUT.search(query) and kaynak.SOURCE.search(query))):
                 progress=gorev.Progress(query,edit_requested,verify)
                 progress.capture_group(self,question)
                 if first_snapshot:progress.initial[first_snapshot[0]]=first_snapshot[1]
@@ -956,6 +969,10 @@ class Session:
                 if changed or stale:
                     execution=None
                     progress.invalidate()
+                    if progress.sources.refresh(stale):
+                        for p in saved:
+                            if normal(p.replace("\\","/")) in progress.sources.outputs and p not in changed:
+                                changed.append(p)
                     saved=[p for p in saved if p not in changed]
                     for p in changed:
                         progress.written.pop(p,None)
@@ -1013,6 +1030,16 @@ class Session:
                              {"read_file","read_lines","list_files","search","edit_file","write_file",repair.pending[0]}]
                 if progress:
                     todo=remaining()
+                    if progress.sources.outputs and not awaiting_test:
+                        current={normal(p.replace("\\","/")) for p in saved}
+                        guide=progress.sources.guide(current)
+                        if guide and not (repair and repair.pending):
+                            todo=guide+todo
+                            if not progress.sources.read or progress.sources.recheck:
+                                offered=[t for t in offered if t["function"]["name"] in
+                                         {"list_files","read_file","read_lines","search"}]
+                            elif verify:
+                                offered=[t for t in offered if t["function"]["name"] not in {"run_python","powershell"}]
                     if repair and repair.pending:
                         if repair.changed:
                             todo.insert(0,"Düzeltmeyi aynı testle doğrula.")
@@ -1261,7 +1288,18 @@ class Session:
                         else:
                             if progress and fn["name"] in {"edit_file","write_file"}:
                                 editing=args.get("path")
-                            output=self.use(fn["name"],args,repair)
+                                changed=progress.sources.stale(self.root)
+                                if changed:
+                                    pause="Kaynak değişti. Kayıt durduruldu • "+changed
+                                    break
+                            if editing and progress.sources.read:
+                                output=self.use(fn["name"],args,repair,sources=progress.sources)
+                            else:
+                                output=self.use(fn["name"],args,repair)
+                            if progress and progress.sources.outputs and fn["name"] in {"read_file","read_lines"}:
+                                name=args["path"]
+                                if normal(name.replace("\\","/")) not in progress.sources.outputs and name in self.seen:
+                                    progress.sources.observe(name,self.seen[name])
                         errors=0
                         log.append(fn["name"]+" "+next((args[k][:200] for k in ("path","filter","text","title","action") if k in args),""))
                         if fn["name"]!="observe_window":

@@ -1,0 +1,217 @@
+{
+  "model": "Qwen3.5-9B-Q4_K_M",
+  "adapter": "LoRA 500",
+  "temperature": 0,
+  "seed": 42,
+  "thinking": false,
+  "logic": {
+    "before": [
+      {
+        "query": "Kuzey",
+        "answer": "AKTİF",
+        "passed": false
+      },
+      {
+        "query": "Gök",
+        "answer": "BELİRSİZ",
+        "passed": true
+      },
+      {
+        "query": "Koru",
+        "answer": "PASİF",
+        "passed": true
+      },
+      {
+        "query": "Mavi",
+        "answer": "BELİRSİZ",
+        "passed": false
+      },
+      {
+        "query": "Kar",
+        "answer": "PASİF",
+        "passed": false
+      },
+      {
+        "query": "Rota",
+        "answer": "BELİRSİZ",
+        "passed": true
+      },
+      {
+        "query": "Çam",
+        "answer": "AKTİF",
+        "passed": false
+      },
+      {
+        "query": "Kaya",
+        "answer": "BELİRSİZ",
+        "passed": false
+      }
+    ],
+    "after": [
+      {
+        "query": "Kuzey",
+        "answer": "PASİF",
+        "passed": true
+      },
+      {
+        "query": "Gök",
+        "answer": "BELİRSİZ",
+        "passed": true
+      },
+      {
+        "query": "Koru",
+        "answer": "PASİF",
+        "passed": true
+      },
+      {
+        "query": "Mavi",
+        "answer": "ÇELİŞKİ",
+        "passed": true
+      },
+      {
+        "query": "Kar",
+        "answer": "AKTİF",
+        "passed": true
+      },
+      {
+        "query": "Rota",
+        "answer": "BELİRSİZ",
+        "passed": true
+      },
+      {
+        "query": "Çam",
+        "answer": "ÇELİŞKİ",
+        "passed": true
+      },
+      {
+        "query": "Kaya",
+        "answer": "PASİF",
+        "passed": true
+      }
+    ]
+  },
+  "documents": {
+    "before": [
+      {
+        "task": "sevk",
+        "output": "",
+        "sources": false,
+        "verified": false,
+        "passed": false,
+        "actions": [
+          "Okundu • test_bicim.py"
+        ]
+      },
+      {
+        "task": "gecis",
+        "output": "YUVA",
+        "sources": true,
+        "verified": true,
+        "passed": true,
+        "actions": [
+          "Okundu • test_bicim.py",
+          "Okundu • ekip.txt",
+          "Okundu • yayin.txt",
+          "Okundu • etiket.txt",
+          "Kaydedildi • sonuc.txt",
+          "Python çalıştı • test_bicim.py"
+        ]
+      },
+      {
+        "task": "rota",
+        "output": "AYAZ",
+        "sources": true,
+        "verified": true,
+        "passed": true,
+        "actions": [
+          "Okundu • test_bicim.py",
+          "Okundu • yolcu.txt",
+          "Okundu • peron.txt",
+          "Okundu • aktarma.txt",
+          "Kaydedildi • sonuc.txt",
+          "Python çalıştı • test_bicim.py"
+        ]
+      },
+      {
+        "task": "arsiv",
+        "output": "REHA",
+        "sources": true,
+        "verified": false,
+        "passed": false,
+        "actions": [
+          "Okundu • test_bicim.py",
+          "Okundu • belge.txt",
+          "Kaydedildi • sonuc.txt",
+          "Python çalıştı • test_bicim.py",
+          "Okundu • belge.txt",
+          "Okundu • imza.txt",
+          "Okundu • birim.txt",
+          "Kaydedildi • sonuc.txt"
+        ]
+      }
+    ],
+    "after": [
+      {
+        "task": "sevk",
+        "output": "KORU",
+        "sources": true,
+        "verified": true,
+        "passed": true,
+        "actions": [
+          "Okundu • test_bicim.py",
+          "Okundu • siparis.txt",
+          "Okundu • eski.txt",
+          "Okundu • hatlar.txt",
+          "Okundu • noktalar.txt",
+          "Kaydedildi • sonuc.txt",
+          "Python çalıştı • test_bicim.py"
+        ]
+      },
+      {
+        "task": "gecis",
+        "output": "YUVA",
+        "sources": true,
+        "verified": true,
+        "passed": true,
+        "actions": [
+          "Okundu • test_bicim.py",
+          "Okundu • ekip.txt",
+          "Okundu • yayin.txt",
+          "Okundu • etiket.txt",
+          "Kaydedildi • sonuc.txt",
+          "Python çalıştı • test_bicim.py"
+        ]
+      },
+      {
+        "task": "rota",
+        "output": "AYAZ",
+        "sources": true,
+        "verified": true,
+        "passed": true,
+        "actions": [
+          "Okundu • test_bicim.py",
+          "Okundu • test_bicim.py",
+          "Okundu • aktarma.txt",
+          "Okundu • peron.txt",
+          "Okundu • yolcu.txt",
+          "Kaydedildi • sonuc.txt",
+          "Python çalıştı • test_bicim.py"
+        ]
+      },
+      {
+        "task": "arsiv",
+        "output": "C",
+        "sources": false,
+        "verified": false,
+        "passed": false,
+        "actions": [
+          "Okundu • test_bicim.py",
+          "Okundu • belge.txt",
+          "Okundu • imza.txt",
+          "Kaydedildi • sonuc.txt",
+          "Python çalıştı • test_bicim.py"
+        ]
+      }
+    ]
+  }
+}
